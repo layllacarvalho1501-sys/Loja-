@@ -195,6 +195,7 @@ var WA="5582993960851"; /* troque pelo seu número: 55 + DDD + número */
 function waLink(t){return "https://wa.me/"+WA+(t?"?text="+encodeURIComponent(t):"")}
 var bag=document.getElementById("bag"),bagList=document.getElementById("bagList"),bagFoot=document.getElementById("bagFoot");
 function upd(){cart=cart.filter(function(c){return obras.indexOf(c)>-1});document.getElementById("count").textContent=cart.length}
+function btn(t,f){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;return b}
 function drawBag(){upd();bagList.innerHTML="";bagFoot.innerHTML="";
  if(!cart.length){bagList.innerHTML='<p class="empty">Sua sacola está vazia.</p>';return}
  var tot=0;
