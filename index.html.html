@@ -147,7 +147,7 @@ footer{text-align:center;padding:36px 20px 120px;color:var(--muted);font-size:14
   </section>
 </main>
 
-<footer id="contato">© 2026 Entre o céu e a tela. Todas as obras são originais pintadas à mão.<br><button class="edit-btn" id="editBtn" type="button">Editar obras</button><div id="editor" hidden></div></footer>
+<footer id="contato">© 2026 Entre o céu e a tela. Todas as obras são originais pintadas à mão.</footer>
 
 <div class="bag" id="bag" hidden role="dialog" aria-label="Sacola"><div class="bag-in"><div class="bag-h"><h2>Sua sacola</h2><button type="button" id="bagX" aria-label="Fechar">×</button></div><div id="bagList"></div><div id="bagFoot"></div></div></div>
 
@@ -214,17 +214,6 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeBag()})
 document.getElementById("wa").href=waLink();
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');if(!a||!/iPhone|iPad|Android/i.test(navigator.userAgent))return;e.preventDefault();var t=new URL(a.href).searchParams.get("text")||"";var web=a.href,gone=false;var h=function(){if(document.hidden)gone=true};document.addEventListener("visibilitychange",h);window.location.href="whatsapp://send?phone="+WA+(t?"&text="+encodeURIComponent(t):"");setTimeout(function(){document.removeEventListener("visibilitychange",h);if(!gone)window.location.href=web},1800)});
 document.getElementById("orderLink").href=waLink("Olá! Quero fazer um orçamento.");
-var panel=document.getElementById("editor"),eb=document.getElementById("editBtn");
-function save(){try{localStorage.setItem("obras",JSON.stringify(obras))}catch(e){}}
-function field(o,k,ph,type){var i=document.createElement("input");i.placeholder=ph;i.setAttribute("aria-label",ph);if(type){i.type=type;if(type==="number")i.step="0.01"}i.value=o[k];i.oninput=function(){o[k]=type==="number"?(parseFloat(i.value)||0):i.value;save();render()};return i}
-function btn(t,f){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;return b}
-function drawEditor(){panel.innerHTML="<p>As mudanças ficam salvas só neste navegador. Para publicá-las para todos, me envie os dados e eu atualizo o site.</p>";
- obras.forEach(function(o,i){var r=document.createElement("div");r.className="row";
-  r.appendChild(field(o,"n","Nome da pintura"));r.appendChild(field(o,"s","Tamanho (ex.: 50 x 70 cm)"));r.appendChild(field(o,"t","Técnica"));r.appendChild(field(o,"l","Legenda"));r.appendChild(field(o,"p","Valor (R$)","number"));
-  r.appendChild(btn("Remover",function(){obras.splice(i,1);save();render();drawEditor()}));panel.appendChild(r)});
- panel.appendChild(btn("Adicionar pintura",function(){obras.push({n:"Nova pintura",t:"",l:"",s:"50 x 70 cm",p:0,c:["#f8e3c0","#db8650","#fff1d6"]});save();render();drawEditor()}));
- panel.appendChild(btn("Restaurar originais",function(){obras=JSON.parse(padrao);save();render();drawEditor()}))}
-eb.onclick=function(){panel.hidden=!panel.hidden;eb.textContent=panel.hidden?"Editar obras":"Fechar edição";if(!panel.hidden)drawEditor()};
 var mb=document.getElementById("menuBtn"),mn=document.getElementById("menu");
 mb.onclick=function(){var o=mn.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
 mn.onclick=function(e){if(e.target.tagName==="A"){mn.classList.remove("open");mb.setAttribute("aria-expanded","false")}};
